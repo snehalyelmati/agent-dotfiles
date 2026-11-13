@@ -62,6 +62,8 @@
 
 - Reason from first principles about essential versus repeated work before proposing mechanisms; measure before tuning.
 - "Show me visually" means a rendered page or diagram; extend the same one rather than creating new ones.
+- To audit, clean up or redesign an existing interface surface, load the `design-audit` skill and follow its steps: inventory first, then repeats, then a base design, then every state.
+- In a design conversation, draw options before asking, ask one decision at a time, and never move or remove something the owner uses without saying so.
 - An implementation ticket's deliverable is the implementation with docs updated; a findings doc alone is not completion.
 - When optimising a subsystem, keep a standalone levers doc (knob, location, value, rationale, trade-off, measured) and record every measurement run in the project's benchmark ledger.
 
