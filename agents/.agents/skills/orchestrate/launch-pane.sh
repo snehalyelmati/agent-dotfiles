@@ -29,5 +29,10 @@ fi
 [ -n "$pane" ] || { echo "failed to create pane" >&2; exit 1; }
 
 tmux select-pane -t "$pane" -T "$title"
+# Keep the name: the program in the pane (claude, pi) would otherwise retitle it, and show names on pane borders.
+tmux set-option -p -t "$pane" allow-set-title off 2>/dev/null \
+  || echo "warning: could not lock title of $pane; the program may rename it" >&2
+tmux set-option -w -t "$win" pane-border-status top 2>/dev/null || true
+tmux set-option -w -t "$win" pane-border-format ' #{pane_title} ' 2>/dev/null || true
 tmux select-layout -t "$win" tiled >/dev/null
 echo "$pane"
