@@ -20,10 +20,11 @@ IFS=$'\x1f' read -r cwd model effort ctx_pct limit_pct limit_reset \
     (.workspace.current_dir // .cwd // ""),
     (.model.display_name // ""),
     (.effort.level // ""),
-    (.context_window.current_usage
+    ((.context_window.context_window_size // 0 | if . > 0 then . else 200000 end) as $max
+      | .context_window.current_usage
       | if . == null then null
         else ((.input_tokens // 0) + (.cache_creation_input_tokens // 0) + (.cache_read_input_tokens // 0))
-             * 100 / 400000
+             * 100 / $max
         end | pct),
     (.rate_limits.five_hour.used_percentage | left),
     (.rate_limits.five_hour.resets_at // ""),
