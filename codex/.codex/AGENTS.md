@@ -75,7 +75,8 @@
 
 - Work in flight is tracked in `~/.agents/status/<repo>.md`, one file per project, named after the repo's folder. Look there first for the state of the work.
 - Keep it up to date: update it at each milestone and before the session ends. Only the session the owner is working with writes it; implementers and reviewers, the helper sessions it opens, do not.
-- It holds only what is in flight: streams, levels, slices, what needs the owner, and decisions the next session needs. Point to GitHub issues instead of describing them. Delete a stream when it is finished.
+- It is working memory for work being done now, not a task list. A stream enters the file only when the owner approves a plan, and it holds that plan's slices. It leaves when the work is committed; anything left over becomes a GitHub issue.
+- Never put in it: a backlog, future work, decisions, or reminders that do not block a slice in the file. Decisions go in the GitHub issue. When nothing is in flight, the file is empty.
 - Follow the format in `~/.agents/instructions/status-format.md` exactly, and use the same format for status updates in replies.
 - Code context that outlives the work goes in GitHub issues. Business items live in Linear, which the owner manages; do not read or write it.
 - The owner watches the context figure and decides when to move to a fresh session, at a slice boundary. Update the status file before the move. Never compact a session.
