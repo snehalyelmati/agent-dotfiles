@@ -18,7 +18,7 @@ Five files hold every rule, all in `agents/.agents/instructions/`:
 | `pi.md` | pi only |
 | `codex.md` | codex only |
 
-Everything else is derived from these or is mechanics. Three things carry procedure, format or enforcement rather than rules: the `orchestrate` skill (levels and lanes, tmux launch recipes, brief template, the event-only watcher), `status-format.md` (the format of the per-project status file in `~/.agents/status/`), and the two hooks in `claude/.claude/hooks/`.
+Everything else is derived from these or is mechanics. Three things carry procedure, format or enforcement rather than rules: the `orchestrate` skill (levels and lanes, Rex launch recipes, brief template, the event-only watcher), `status-format.md` (the format of the per-project status file in `~/.agents/status/`), and the two hooks in `claude/.claude/hooks/`.
 
 The roster names model families, not versions. Each harness runs the latest version of the family it offers, so version bumps need no edit.
 

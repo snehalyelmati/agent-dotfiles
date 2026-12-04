@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
-# Launch a delegated session as a pane in the shared `subagents` window of the
-# current tmux session. Creates the window if missing. Prints the pane id.
+# Launch a delegated session as a pane (a Rex block) in the shared `subagents`
+# tab of the current Rex session. Creates the tab if missing. Prints the block id.
 #
 # usage: launch-pane.sh <title> <repo> '<command>'
-# The command is one string, run by the pane's shell, so "$(cat brief.md)"
+# The command is one string, run by sh in the pane, so "$(cat brief.md)"
 # inside it expands there and reaches the program as a single argument.
 set -euo pipefail
 
@@ -15,24 +15,26 @@ title=$1
 repo=$2
 cmd=$3
 
-[ -n "${TMUX:-}" ] || { echo "not inside tmux" >&2; exit 1; }
+[ -n "${REX_BLOCK:-}" ] || { echo "not inside a Rex terminal" >&2; exit 1; }
 
-win=$(tmux list-windows -F '#{window_id} #{window_name}' | awk '$2=="subagents"{print $1; exit}')
+win=$(rex window ls --json | jq -r '[.windows[] | select(.label=="subagents")][0].window_id // empty')
 
 if [ -z "$win" ]; then
-  pane=$(tmux new-window -d -n subagents -c "$repo" -P -F '#{pane_id}' "$cmd")
-  win=$(tmux display -p -t "$pane" '#{window_id}')
+  block=$(rex window new subagents -c "$repo" --focus=false --json -- sh -c "$cmd" | jq -er '.block_ids[0]')
+  # The tab has no other pane yet, so it is safe to name the block afterwards.
+  rex block rename "$block" "$title" >/dev/null
 else
-  pane=$(tmux split-window -d -t "$win" -c "$repo" -P -F '#{pane_id}' "$cmd")
+  # Rex has no tiled layout: split the largest pane along its longer side,
+  # which keeps the panes as even as halving allows. rect is [x, y, w, h].
+  read -r anchor dir < <(rex session inspect --json | jq -r --arg w "$win" '
+    [.windows[] | select(.window_id==$w) | .layers[0].layout
+     | .. | objects | select(has("block_id") and has("rect"))]
+    | min_by(-(.rect[2] * .rect[3]))   # first of the largest on a tie; max_by takes the last
+    | "\(.block_id) \(if .rect[2] >= .rect[3] then "right" else "below" end)"')
+  block=$(rex split -w "$win" -b "$anchor" --split="$dir" --label "$title" --focus=false -c "$repo" --json -- sh -c "$cmd" \
+    | jq -er '.block_ids[0]')
 fi
 
-[ -n "$pane" ] || { echo "failed to create pane" >&2; exit 1; }
-
-tmux select-pane -t "$pane" -T "$title"
-# Keep the name: the program in the pane (claude, pi) would otherwise retitle it, and show names on pane borders.
-tmux set-option -p -t "$pane" allow-set-title off 2>/dev/null \
-  || echo "warning: could not lock title of $pane; the program may rename it" >&2
-tmux set-option -w -t "$win" pane-border-status top 2>/dev/null || true
-tmux set-option -w -t "$win" pane-border-format ' #{pane_title} ' 2>/dev/null || true
-tmux select-layout -t "$win" tiled >/dev/null
-echo "$pane"
+[ -n "$block" ] || { echo "failed to create pane" >&2; exit 1; }
+# A Rex label belongs to Rex: the program in the pane (claude, pi) cannot rename it.
+echo "$block"

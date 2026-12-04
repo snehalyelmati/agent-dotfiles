@@ -83,7 +83,7 @@
 
 ## Orchestration (multi-agent work)
 
-- Roles: the main thread orchestrates and commits; implementers and reviewers run as separate sessions in tmux panes, always in the shared `subagents` window, each writing a report to a scratchpad file the orchestrator waits on. Load the `orchestrate` skill before starting multi-slice work.
+- Roles: the main thread orchestrates and commits; implementers and reviewers run as separate sessions in Rex panes, always in the shared `subagents` tab, each writing a report to a scratchpad file the orchestrator waits on. Load the `orchestrate` skill before starting multi-slice work.
 - There is no sub-orchestrator layer. The main thread briefs implementers directly, and a fresh main thread takes over from the status file.
 - The brief carries the approval. The orchestrator completes the planning gate with the user once, then the brief states: "The plan is already approved by the owner. Do not present a plan or wait; start implementing. Report deviations in your final report. Stop only for destructive actions or a change to a documented decision." A session started from such a brief does not re-run the planning gate.
 - Plan the work in levels. A level is a set of lanes that do not depend on each other, at most three, split along build units (not just different files), with at most one Rust lane. Lanes in a level run in parallel; anything that needs a level's result goes in the next level.

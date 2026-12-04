@@ -1,13 +1,14 @@
 #!/usr/bin/env bash
 # PreToolUse hook on Bash: delegated sessions open only through launch-pane.sh,
-# which puts them in the shared `subagents` window (see the orchestrate skill).
-# A direct `tmux split-window` or `tmux new-window` is blocked. Only tmux at the
-# start of a command is matched, so searching for or mentioning those words is fine.
+# which puts them in the shared `subagents` tab (see the orchestrate skill).
+# A direct `rex split`, `rex run` or `rex window new` that starts claude or pi is
+# blocked. Only rex at the start of a command is matched, and other rex panes
+# (a shell, a dev server, a diff) are fine.
 # Exit 2 = block the tool call and show the message to the model.
 input="$(cat)"
 cmd="$(printf '%s' "$input" | jq -r '.tool_input.command // empty')"
-if printf '%s' "$cmd" | grep -qE '(^|[;&|(`]|\$\()[[:space:]]*tmux[[:space:]]+([^|;&]*[[:space:]])?(split-window|splitw|new-window|neww)([[:space:]]|$)'; then
-  echo "Do not open tmux panes or windows directly. Launch delegated sessions with ~/.agents/skills/orchestrate/launch-pane.sh <title> <repo> '<command>', which puts them in the shared subagents window." >&2
+if printf '%s' "$cmd" | grep -qE '(^|[;&|(`]|\$\()[[:space:]]*rex[[:space:]]+([^|;&]*[[:space:]])?(split|run|window[[:space:]]+new)[[:space:]][^|;&]*(^|[[:space:]"'"'"'])(claude|pi)([[:space:]"'"'"']|$)'; then
+  echo "Do not open agent panes or tabs directly. Launch delegated sessions with ~/.agents/skills/orchestrate/launch-pane.sh <title> <repo> '<command>', which puts them in the shared subagents tab." >&2
   exit 2
 fi
 exit 0
