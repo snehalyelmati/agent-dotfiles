@@ -55,11 +55,12 @@ context_gauge() {
   printf '%s' "$2$lit$RESET$DIM$track$RESET"
 }
 
-# Context gauge: light gray at rest, yellow from 70%, red from 90%.
+# Context gauge: light gray at rest, yellow from 25% (time to hop to a fresh
+# session), red from 50%. Cost per call grows with context, so the marks sit low.
 context_segment() {
   local pct=$1 lit_color=$LIGHT pct_color=$DIM
-  if [ "$pct" -ge 90 ]; then lit_color=$RED pct_color=$RED
-  elif [ "$pct" -ge 70 ]; then lit_color=$YELLOW pct_color=$YELLOW
+  if [ "$pct" -ge 50 ]; then lit_color=$RED pct_color=$RED
+  elif [ "$pct" -ge 25 ]; then lit_color=$YELLOW pct_color=$YELLOW
   fi
   printf '%s %s' "$(context_gauge "$pct" "$lit_color")" "$pct_color$pct%$RESET"
 }
