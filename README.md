@@ -18,7 +18,7 @@ Five files hold every rule, all in `agents/.agents/instructions/`:
 | `pi.md` | pi only |
 | `codex.md` | codex only |
 
-Everything else is derived from these or is mechanics. Two things carry procedure or enforcement rather than rules: the `orchestrate` skill (tmux launch recipes, brief template, per-slice loop) and `claude/.claude/hooks/no-worktree.sh`.
+Everything else is derived from these or is mechanics. Three things carry procedure, format or enforcement rather than rules: the `orchestrate` skill (levels and lanes, tmux launch recipes, brief template, the event-only watcher), `status-format.md` (the format of the per-project status file in `~/.agents/status/`), and the two hooks in `claude/.claude/hooks/`.
 
 The roster names model families, not versions. Each harness runs the latest version of the family it offers, so version bumps need no edit.
 
@@ -26,13 +26,13 @@ The roster names model families, not versions. Each harness runs the latest vers
 
 ```
 agents/.agents/
-  instructions/        the five files above, build.sh, project-template/
+  instructions/        the five files above, status-format.md, build.sh, project-template/
   skills/              every shared skill, one copy each
   .skill-lock.json     written by npx skills
 claude/.claude/
   CLAUDE.md            three @imports: common, models, claude
   agents/              user-level agent definitions
-  hooks/               no-worktree.sh, wired from ~/.claude/settings.json
+  hooks/               no-worktree.sh and subagents-window.sh, wired from ~/.claude/settings.json
   statusline.sh        status line, wired from ~/.claude/settings.json
 pi/.pi/agent/AGENTS.md    GENERATED: common + models + pi
 codex/.codex/AGENTS.md    GENERATED: common + models + codex
@@ -75,7 +75,7 @@ git clone git@github.com:snehalyelmati/agent-dotfiles.git ~/Documents/agent-dotf
 cd ~/Documents/agent-dotfiles && ./install.sh
 ```
 
-Then add two entries to `~/.claude/settings.json`: a `PreToolUse` hook for `~/.claude/hooks/no-worktree.sh`, and a `statusLine` of type `command` running `~/.claude/statusline.sh`. The status line needs `jq`.
+Then add three entries to `~/.claude/settings.json`: a `PreToolUse` hook for `~/.claude/hooks/no-worktree.sh` (matcher `EnterWorktree|Agent`), a `PreToolUse` hook for `~/.claude/hooks/subagents-window.sh` (matcher `Bash`), and a `statusLine` of type `command` running `~/.claude/statusline.sh`. The hooks and the status line need `jq`.
 
 ## License
 

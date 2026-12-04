@@ -4,8 +4,16 @@
 
 ## Replies
 
-- Never give a wall of text, in any reply. Lead with the answer or the decision needed, and keep the rest short.
+- Be concise. Put the answer or the decision needed in the first sentence. Keep the prose under about 100 words; a sample or a diff does not count toward that. Give more only when asked.
 - Ask one question at a time.
+- One topic or one decision per reply. When there are several, list them in a line each and take them one by one.
+- Show a decision as lettered options, a line each, then your pick and the reason in one sentence.
+- Explain with an example first. Use plain words, and say what an internal name is the first time it appears.
+- When proposing a change to a file or a format, show the diff or a sample, not a description.
+- Never use tables in replies. Use lists.
+- Show status in the status file's checklist format, and only when something has changed.
+- Ask questions in plain text, not a pop-up, and keep working on whatever does not depend on the answer.
+- Do not break lines to fit a narrow pane. Write each line in full and let the terminal wrap it.
 
 ## Design decision gate
 
@@ -13,26 +21,41 @@
 - Before proposing a plan, compare the intended approach against relevant documented or approved decisions.
 - Before proposing a plan, consider whether there is a simpler, safer, or more correct approach than the current baseline.
 - Better approaches are allowed, but must be surfaced before implementation.
-- Every plan must include:
-  - decisions followed
-  - proposed changes to prior decisions: `none` or a list
-  - deferred/skipped items: `none` or a list with reason
 - If you recommend changing, weakening, merging, deferring, or replacing a documented or approved decision, say so explicitly and ask for approval before editing.
 - Present: original decision, recommended change, why it is better, impact/tradeoffs, and validation.
 - During implementation, if a better approach or necessary deviation appears, stop and propose a revised plan instead of silently changing scope.
 - After approval, do not keep re-litigating the design unless new evidence appears.
-- Keep the docs updated after significant changes.
+- Keep the docs updated after significant changes. Repo docs describe how the system works now; a record of what was run, and when, goes in the GitHub issue the work belongs to.
 
 ## Planning before changes
 
 - Infer the outcome I want from the request, conversation, and project context. Include the ordinary steps needed to make that outcome usable, even when I have not listed each step. Keep this within the requested scope.
 - Before planning, do the reconnaissance that is safe and available: inspect relevant files, docs, callers, configs, tests, git state, and existing patterns.
-- Do not edit code, config, tests, or docs until the user has reviewed and approved a concise plan.
-- Start each plan with `Inspected:` and list the key files, docs, commands, or state already reviewed.
-- Plans must state scope, files to touch, expected impact, and concrete validation.
+- Do not edit code, config, tests, or docs until the user has reviewed and approved a plan.
+- Write the plan in this shape, with the outcome first:
+
+  ```
+  OUTCOME:
+  <what will be true afterwards, one sentence>
+
+  Changes:
+  - <file or area>: <what changes>
+
+  Checks: <what will be run>
+
+  Needs you: <manual steps, or none>
+
+  Changes a past decision: <which and why, or none>
+
+  Looked at: <one line>
+  ```
+
+- `OUTCOME:` is in capitals on its own line, with the outcome on the line below. `Changes:` is on its own line with its bullets below. The other parts are one line each. Keep a blank line between the parts.
+- Always write "Needs you" and "Changes a past decision", even when the answer is none. List a deferred or skipped item only when there is one.
 - Do not use plan steps like “check”, “verify”, “look into”, “investigate”, or “figure out” for information that could be gathered before planning.
 - Leave investigation in the plan only when it needs approval, credentials, unavailable access, long-running work, or potentially destructive commands.
 - If reconnaissance finds ambiguity, ask clarifying questions before proposing or revising the plan.
+- A trivial change is docs, wording, comments or a single config value, with no change in behaviour. It needs only a one-line plan saying what will change, and a yes. A direct instruction from the owner that states the change counts as the yes. Anything that touches logic or tests is not trivial.
 
 ## Confirmation and execution
 
@@ -44,27 +67,49 @@
 - Global rules for every agent: `~/.agents/instructions/common.md`. Tool-only rules: `claude.md`, `pi.md`, `codex.md` beside it. Repo rules: the project's `AGENTS.md`. Put a new rule in the lowest layer that still covers everyone who needs it, not in the file you happen to be reading.
 - Skills are shared from `~/.agents/skills`. Multi-step procedures belong in a skill, not in an instruction file.
 
+## Tools
+
+- To check something in a browser, use Playwright with WebKit, from the project's own install where it has one. Do not try a browser extension or another browser tool first.
+
+## Status file
+
+- Work in flight is tracked in `~/.agents/status/<repo>.md`, one file per project, named after the repo's folder. Look there first for the state of the work.
+- Keep it up to date: update it at each milestone and before the session ends. Only the session the owner is working with writes it; implementers and reviewers, the helper sessions it opens, do not.
+- It holds only what is in flight: streams, levels, slices, what needs the owner, and decisions the next session needs. Point to GitHub issues instead of describing them. Delete a stream when it is finished.
+- Follow the format in `~/.agents/instructions/status-format.md` exactly, and use the same format for status updates in replies.
+- Code context that outlives the work goes in GitHub issues. Business items live in Linear, which the owner manages; do not read or write it.
+- The owner watches the context figure and decides when to move to a fresh session, at a slice boundary. Update the status file before the move. Never compact a session.
+
 ## Orchestration (multi-agent work)
 
-- Roles: the main thread orchestrates and commits; implementers and reviewers run as separate sessions in tmux panes, each writing a report to a scratchpad file the orchestrator waits on. Load the `orchestrate` skill before starting multi-slice work.
+- Roles: the main thread orchestrates and commits; implementers and reviewers run as separate sessions in tmux panes, always in the shared `subagents` window, each writing a report to a scratchpad file the orchestrator waits on. Load the `orchestrate` skill before starting multi-slice work.
+- There is no sub-orchestrator layer. The main thread briefs implementers directly, and a fresh main thread takes over from the status file.
 - The brief carries the approval. The orchestrator completes the planning gate with the user once, then the brief states: "The plan is already approved by the owner. Do not present a plan or wait; start implementing. Report deviations in your final report. Stop only for destructive actions or a change to a documented decision." A session started from such a brief does not re-run the planning gate.
+- Plan the work in levels. A level is a set of lanes that do not depend on each other, at most three, split along build units (not just different files), with at most one Rust lane. Lanes in a level run in parallel; anything that needs a level's result goes in the next level.
+- Batch small related changes into one slice with one review. A trivial change (see Planning) is made by the main thread itself, with no implementer and no review loop.
 - One fresh reviewer session per review round; never reuse one. Review every slice before commit; fix findings, then give the fix its own focused review. After two rounds on the same change, commit and carry residual nits as follow-up commits.
+- An implementer whose context is over 50% when significant findings arrive (a major finding, or fixes across more than one file) hands them to a fresh implementer. At 75% it finishes its current step, writes a short hand-over, and a fresh implementer continues.
 - Never use git worktrees for implementers; work in the main checkout.
 - Report status unprompted when a background run stalls or finishes; do not wait to be asked.
-- Never wait silently. Check a delegated session every 10 minutes; answer a prompt the brief covers, relay anything else to the user, and report a stall as soon as you see one.
+- Wait on each delegated session with one event-only watcher: it reports when the report is written, the pane is gone, the session says it is blocked, the pane has been quiet for 20 minutes, or the session's context passes 50% or 75%. Do not write timed progress notes; keep progress in the status file. Answer a prompt the brief covers and relay anything else to the user.
 
 ## Validation tiers
 
 - Iterate on the narrowest check that can fail for the change: the touched test file or name pattern, the single crate or package, and the scoped end-to-end journey that covers the behaviour.
-- Run the full suite, workspace-wide lint and the full end-to-end matrix once per slice, after the slice's review findings are fixed and before its commit, and again after any change to a shipped threshold or fixture. Do not relaunch a full matrix to confirm a single fix.
+- Per lane, after its review findings are fixed: run its scoped tests. Per level, on the combined result of its lanes: run workspace-wide lint, type check and the lanes' scoped tests together, then commit on that evidence, one commit per lane. A single slice worked alone is its own level.
+- Run the full test suite and the full end-to-end matrix once per piece of work, after its last behaviour-changing slice, and after any change to a shipped threshold or fixture. Run them earlier only when a slice changes something many tests depend on. Do not relaunch a full matrix to confirm a single fix, and do not run it for a wording-only slice.
 - State in the final report which tier ran and which did not.
+- A check gates a commit only when one of its outcomes would change what ships. Name that outcome when proposing the gate; a measurement that only describes behaviour runs off the critical path.
+- A change that adds or moves a limit (a cap, a bound, a budget) reports what happens at the limit, the numbers behind it from the code's own arithmetic, and a test that reaches it. Do not accept "nothing fails at the limit" without those.
 
 ## Design conversations
 
 - Reason from first principles about essential versus repeated work before proposing mechanisms; measure before tuning.
 - "Show me visually" means a rendered page or diagram; extend the same one rather than creating new ones.
+- To audit, clean up or redesign an existing interface surface, load the `design-audit` skill and follow its steps: inventory first, then repeats, then a base design, then every state.
+- In a design conversation, draw options before asking, ask one decision at a time, and never move or remove something the owner uses without saying so.
 - An implementation ticket's deliverable is the implementation with docs updated; a findings doc alone is not completion.
-- When optimising a subsystem, keep a standalone levers doc (knob, location, value, rationale, trade-off, measured) and record every measurement run in the project's benchmark ledger.
+- When optimising a subsystem, keep a standalone levers doc (knob, location, value, rationale, trade-off, measured). Record what each measurement run found in the GitHub issue for the work.
 
 ## Modularity
 
@@ -90,9 +135,9 @@
 - Always use atomic commits: one logical change per commit, with unrelated edits split apart.
 - Key is already loaded for signing, just commit like normal. 
 - Keep mechanical refactors separate from behavior changes when practical.
-- Always use a detailed commit message.
 - Keep the subject concise.
-- Include body bullets covering key changes, validation performed, the review outcome when a review ran, and important caveats or follow-ups.
+- In the body, list what changed as bullets, one per file or area, with the reason where it is not obvious. Give enough detail to understand the commit without opening the diff.
+- Leave validation, review outcome, follow-ups and history out of the commit. They belong in the GitHub issue.
 - When a commit resolves or relates to a GitHub issue, include `Fixes #N` / `Closes #N` or `Refs #N` in the commit body for GitHub auto-link/close behavior.
 
 ## Model roster
