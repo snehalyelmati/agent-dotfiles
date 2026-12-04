@@ -8,6 +8,7 @@ One file per project at `~/.agents/status/<repo>.md`. It is working memory for w
 - A stream leaves when its work is committed. Anything left over becomes a GitHub issue.
 - Never in the file: a backlog, future work, decisions, or reminders that do not block a slice in the file.
 - When nothing is in flight, the file is empty.
+- When the file is empty, a status reply is one playful line, worded fresh each time: the project name, that nothing is in flight, and an invitation to start something.
 
 ## Sample
 
