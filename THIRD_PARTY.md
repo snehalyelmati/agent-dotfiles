@@ -4,7 +4,7 @@ Everything listed below comes from another project and keeps its upstream licens
 
 | Skills | Source | License |
 |---|---|---|
-| ask-matt, codebase-design, diagnosing-bugs, domain-modeling, grill-me, grill-with-docs, grilling, handoff, implement, improve-codebase-architecture, prototype, research, setup-matt-pocock-skills, tdd, teach, to-spec, to-tickets, triage, wayfinder and the other entries recorded in `agents/.agents/.skill-lock.json` under `mattpocock/skills` | https://github.com/mattpocock/skills | MIT |
+| ask-matt, codebase-design, diagnosing-bugs, domain-modeling, grill-me, grill-with-docs, grilling, implement, improve-codebase-architecture, prototype, research, setup-matt-pocock-skills, tdd, teach, to-spec, to-tickets, triage, wayfinder and the other entries recorded in `agents/.agents/.skill-lock.json` under `mattpocock/skills` | https://github.com/mattpocock/skills | MIT |
 | better-accessibility, better-colors, better-interface, better-layout, better-typography, better-ui, better-writing | https://github.com/jakubkrehel/skills | MIT |
 | emil-design-eng, improve-animations, review-animations | https://github.com/emilkowalski/skills | MIT |
 | impeccable, plus its sub-agents `claude/.claude/agents/impeccable-*.md` | https://github.com/pbakaus/impeccable v4.8.1, installed and updated with `npx impeccable install` / `npx impeccable update` | Apache-2.0 (stated in its SKILL.md) |

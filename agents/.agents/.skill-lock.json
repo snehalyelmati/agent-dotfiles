@@ -90,16 +90,6 @@
       "installedAt": "2026-07-12T20:32:48.543Z",
       "updatedAt": "2026-07-12T20:32:48.543Z"
     },
-    "handoff": {
-      "source": "mattpocock/skills",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/mattpocock/skills.git",
-      "skillPath": "skills/productivity/handoff/SKILL.md",
-      "skillFolderHash": "3f7df8e717e41dfd6eacd03d47319a2e01248ffb",
-      "pluginName": "mattpocock-skills",
-      "installedAt": "2026-07-12T20:32:48.544Z",
-      "updatedAt": "2026-07-12T20:32:48.544Z"
-    },
     "grilling": {
       "source": "mattpocock/skills",
       "sourceType": "github",
