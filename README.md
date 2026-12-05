@@ -32,10 +32,12 @@ agents/.agents/
 claude/.claude/
   CLAUDE.md            three @imports: common, models, claude
   agents/              user-level agent definitions
-  hooks/               no-worktree.sh and subagents-window.sh, wired from ~/.claude/settings.json
-  statusline.sh        status line, wired from ~/.claude/settings.json
+  hooks/               no-worktree.sh and subagents-window.sh, wired from settings.json
+  statusline.sh        status line, wired from settings.json
+  settings.json        models, hooks, status line, plugins, the two status-file permissions
 pi/.pi/agent/AGENTS.md    GENERATED: common + models + pi
 codex/.codex/AGENTS.md    GENERATED: common + models + codex
+codex/.codex/hooks.json   the Rex SessionStart hook
 install.sh               render, stow, link skills
 ```
 
@@ -63,8 +65,8 @@ One `AGENTS.md`, read by all three harnesses. Start from `agents/.agents/instruc
 
 ## Not in this repo
 
-- `~/.claude/settings.json`: permissions, plugins, hook and status line wiring, model defaults. Machine state.
-- pi and codex settings and permission rules.
+- codex `config.toml` and pi `settings.json`: the apps write their own state into them (project trust, notices, changelog versions).
+- Auth and trust files: `auth.json`, `mcp-auth.json`, `mcp.json`, `trust.json`.
 - `agents/.agents/skills/synced/`: Claude Code's cloud-synced skills land there through the symlink; git-ignored.
 
 ## New machine
@@ -75,7 +77,9 @@ git clone git@github.com:snehalyelmati/agent-dotfiles.git ~/Documents/agent-dotf
 cd ~/Documents/agent-dotfiles && ./install.sh
 ```
 
-Then add three entries to `~/.claude/settings.json`: a `PreToolUse` hook for `~/.claude/hooks/no-worktree.sh` (matcher `EnterWorktree|Agent`), a `PreToolUse` hook for `~/.claude/hooks/subagents-window.sh` (matcher `Bash`), and a `statusLine` of type `command` running `~/.claude/statusline.sh`. The hooks and the status line need `jq`.
+The hooks and the status line need `jq`. Move any existing `~/.claude/settings.json` or `~/.codex/hooks.json` aside first, or stow stops on the conflict.
+
+The Rex hooks run with `--feature-session-naming=false`, so agents don't rename Rex sessions. `rex skill setup` may put the default back: check `git diff` after running it.
 
 ## License
 
