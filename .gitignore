@@ -3,3 +3,5 @@ agents/.agents/skills/synced/
 .DS_Store
 # impeccable engine binary; the launcher downloads it to ~/.impeccable on first run
 agents/.agents/skills/impeccable/scripts/bin/
+# deleted skills are moved here by the skills tooling
+agents/.agents/skills/.trash/
