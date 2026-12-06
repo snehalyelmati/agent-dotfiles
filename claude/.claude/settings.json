@@ -79,7 +79,7 @@
   "verbose": false,
   "autoCompactEnabled": false,
   "precomputeCompactionEnabled": false,
-  "idleCompaction": true,
+  "idleCompaction": false,
   "switchModelsOnFlag": false,
   "agentPushNotifEnabled": true,
   "voiceEnabled": true
