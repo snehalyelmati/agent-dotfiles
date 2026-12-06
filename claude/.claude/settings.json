@@ -12,7 +12,6 @@
     "ask": [],
     "defaultMode": "auto"
   },
-  "model": "opus",
   "hooks": {
     "PreToolUse": [
       {
@@ -58,6 +57,7 @@
     "clay@claude-plugins-official": false,
     "cc-plugin-telemetry@builtin": false
   },
+  "feedbackDrafts": "off",
   "effortLevel": "high",
   "modelSettings": {
     "claude-opus-5-5": {
@@ -67,6 +67,7 @@
       "effortLevel": "medium"
     }
   },
+  "promptSuggestionEnabled": false,
   "tui": "fullscreen",
   "voice": {
     "enabled": true,
@@ -77,6 +78,8 @@
   "editorMode": "normal",
   "verbose": false,
   "autoCompactEnabled": false,
+  "precomputeCompactionEnabled": false,
+  "idleCompaction": true,
   "switchModelsOnFlag": false,
   "agentPushNotifEnabled": true,
   "voiceEnabled": true
