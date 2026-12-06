@@ -23,6 +23,9 @@ if [ -z "$win" ]; then
   block=$(rex window new subagents -c "$repo" --focus=false --json -- sh -c "$cmd" | jq -er '.block_ids[0]')
   # The tab has no other pane yet, so it is safe to name the block afterwards.
   rex block rename "$block" "$title" >/dev/null
+  # Mute the new tab so agent notifications don't fire; Rex keeps mute per tab.
+  win=$(rex window ls --json | jq -r '[.windows[] | select(.label=="subagents")][0].window_id')
+  rex do client.tab.mute muted=true window_id="$win" >/dev/null || true
 else
   # Rex has no tiled layout: split the largest pane along its longer side,
   # which keeps the panes as even as halving allows. rect is [x, y, w, h].
