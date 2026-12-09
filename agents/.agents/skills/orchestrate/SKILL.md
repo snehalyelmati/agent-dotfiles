@@ -9,8 +9,9 @@ There is no sub-orchestrator. The main thread briefs implementers directly and k
 
 ## Levels and lanes
 
+- Size the process to the risk before planning levels. Light work (UI, styling, copy, with the design already agreed) is one slice for one implementer, validated and reviewed as a whole. Tell the owner how long the chosen process will take before starting.
 - A level is a set of lanes that do not depend on each other. Anything that needs a level's result goes in the next level. Write the levels and their slices into the status file before launching anything.
-- At most three lanes in a level. Split lanes along build units (Rust, frontend, website, or separate crates), not just different files: all lanes share one checkout, so two lanes in one build unit break each other's test runs.
+- At most three lanes in a level. Lanes must not share build output: all lanes share one checkout, so two lanes that build into the same folder or serve on the same port break each other's test runs. Split along build units (Rust, frontend, website, or separate crates), or within one unit give each lane its own output folder and port and name them in its brief.
 - At most one Rust lane per level, so there is never more than one Rust build at a time. End-to-end runs stay one at a time.
 - Each lane gets its own brief, report and commit, and each brief names the other lanes' paths as off limits.
 - Batch small related changes into one slice with one review.
