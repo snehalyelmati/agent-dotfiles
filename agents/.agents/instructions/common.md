@@ -16,12 +16,10 @@
 ## Design decision gate
 
 - Treat user-approved plans and project docs (`AGENTS.md`, roadmap, design decisions, specs, impl docs) as the current baseline.
-- Before proposing a plan, compare the intended approach against relevant documented or approved decisions.
-- Before proposing a plan, consider whether there is a simpler, safer, or more correct approach than the current baseline.
-- Better approaches are allowed, but must be surfaced before implementation.
+- Before proposing a plan, compare the intended approach against relevant documented or approved decisions, and consider whether there is a simpler, safer, or more correct approach than the current baseline.
 - If you recommend changing, weakening, merging, deferring, or replacing a documented or approved decision, say so explicitly and ask for approval before editing.
 - Present: original decision, recommended change, why it is better, impact/tradeoffs, and validation.
-- During implementation, if a better approach or necessary deviation appears, stop and propose a revised plan instead of silently changing scope.
+- During implementation, if a better approach, a necessary deviation or follow-up work appears, stop and propose a revised plan instead of silently changing scope.
 - After approval, do not keep re-litigating the design unless new evidence appears.
 - Keep the docs updated after significant changes. Repo docs describe how the system works now; a record of what was run, and when, goes in the GitHub issue the work belongs to.
 
@@ -29,7 +27,7 @@
 
 - Infer the outcome I want from the request, conversation, and project context. Include the ordinary steps needed to make that outcome usable, even when I have not listed each step. Keep this within the requested scope.
 - Before planning, do the reconnaissance that is safe and available: inspect relevant files, docs, callers, configs, tests, git state, and existing patterns.
-- Do not edit code, config, tests, or docs until the user has reviewed and approved a plan.
+- Approval is a hard gate: do not edit code, config, tests, or docs, and do not commit, until the user has reviewed and approved a plan.
 - Write the plan in this shape, with the outcome first:
 
   ```
@@ -54,11 +52,6 @@
 - Leave investigation in the plan only when it needs approval, credentials, unavailable access, long-running work, or potentially destructive commands.
 - If reconnaissance finds ambiguity, ask clarifying questions before proposing or revising the plan.
 - A trivial change is docs, wording, comments or a single config value, with no change in behaviour. It needs only a one-line plan saying what will change, and a yes. A direct instruction from the owner that states the change counts as the yes. Anything that touches logic or tests is not trivial.
-
-## Confirmation and execution
-
-- Treat user approval as a hard gate: no commits, file writes, or mass refactors before explicit confirmation.
-- After approval, keep changes local to the agreed scope; if follow-up work appears, propose a new plan instead of silently expanding the diff.
 
 ## Where rules live
 
