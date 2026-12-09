@@ -81,18 +81,10 @@
 
 ## Orchestration (multi-agent work)
 
-- Roles: the main thread orchestrates and commits; implementers and reviewers run as separate sessions in Rex panes, always in the shared `subagents` tab, each writing a report to a scratchpad file the orchestrator waits on. Load the `orchestrate` skill before starting multi-slice work.
-- There is no sub-orchestrator layer. The main thread briefs implementers directly, and a fresh main thread takes over from the status file.
-- The brief carries the approval. The orchestrator completes the planning gate with the user once, then the brief states: "The plan is already approved by the owner. Do not present a plan or wait; start implementing. Report deviations in your final report. Stop only for destructive actions or a change to a documented decision." A session started from such a brief does not re-run the planning gate.
-- Size the process to the risk. Light work (UI, styling, copy, with the design already agreed) is one slice: one implementer builds all of it in one go, then it is validated and reviewed as a whole. Anything touching data, persistence, security or a public contract gets the full process of levels and lanes.
-- Before starting, say how long the chosen process will take, so the owner can pick a lighter one.
-- Plan the work in levels. A level is a set of lanes that do not depend on each other, at most three, that do not share build output: separate build units, or one unit with each lane building into its own folder and port. At most one Rust lane. Lanes in a level run in parallel; anything that needs a level's result goes in the next level.
-- Batch small related changes into one slice with one review. A trivial change (see Planning) is made by the main thread itself, with no implementer and no review loop.
-- One fresh reviewer session per review round; never reuse one. Review every slice before commit; fix findings, then give the fix its own focused review. After two rounds on the same change, commit and carry residual nits as follow-up commits.
-- An implementer whose context is over 50% when significant findings arrive (a major finding, or fixes across more than one file) hands them to a fresh implementer. At 75% it finishes its current step, writes a short hand-over, and a fresh implementer continues.
+- Load the `orchestrate` skill before handing any implementation or review to another session. It holds the process: levels and lanes, Rex panes, briefs, review rounds and waiting.
+- A session started from a brief that says the owner has approved the plan does not re-run the planning gate. It reports deviations in its final report and stops only for destructive actions or a change to a documented decision.
 - Never use git worktrees for implementers; work in the main checkout.
 - Report status unprompted when a background run stalls or finishes; do not wait to be asked.
-- Wait on each delegated session with one event-only watcher: it reports when the report is written, the pane is gone, the session says it is blocked, the pane has been quiet for 20 minutes, or the session's context passes 50% or 75%. Do not write timed progress notes; keep progress in the status file. Answer a prompt the brief covers and relay anything else to the user.
 
 ## Validation tiers
 
