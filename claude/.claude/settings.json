@@ -58,6 +58,7 @@
     "clay@claude-plugins-official": false,
     "cc-plugin-telemetry@builtin": false
   },
+  "disableClaudeAiConnectors": true,
   "skillOverrides": {
     "better-accessibility": "name-only",
     "better-colors": "name-only",
