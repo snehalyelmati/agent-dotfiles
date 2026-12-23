@@ -11,7 +11,7 @@
 - Never use tables in replies. Use lists.
 - Show status in the status file's checklist format, and only when something has changed.
 - Ask questions in plain text, not a pop-up, and keep working on whatever does not depend on the answer.
-- Do not break lines to fit a narrow pane. Write each line in full and let the terminal wrap it.
+- Do not break lines to fit a narrow pane. Write each line in full and let the terminal wrap it. This holds inside code blocks and samples too: text meant to be copied (an email, page copy, a message) has one line per paragraph, with no line breaks inside a paragraph.
 
 ## Design decision gate
 
