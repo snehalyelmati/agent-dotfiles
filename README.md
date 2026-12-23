@@ -79,6 +79,8 @@ cd ~/Documents/agent-dotfiles && ./install.sh
 
 The hooks and the status line need `jq`. Move any existing `~/.claude/settings.json` or `~/.codex/hooks.json` aside first, or stow stops on the conflict.
 
+The `model` line in `claude/.claude/settings.json` is always committed as `opus`: a git clean filter, set by `install.sh`, rewrites it on staging, so switching models locally leaves no diff. To change the committed default, edit the filter in `install.sh` and re-run it.
+
 The Rex hooks run with `--feature-session-naming=false`, so agents don't rename Rex sessions. `rex skill setup` may put the default back: check `git diff` after running it.
 
 ## License

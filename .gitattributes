@@ -1,0 +1,2 @@
+# The app rewrites the model line whenever the model is switched; commit it as opus regardless.
+claude/.claude/settings.json filter=pin-model
