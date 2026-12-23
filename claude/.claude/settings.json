@@ -13,6 +13,16 @@
     "defaultMode": "auto"
   },
   "model": "opus",
+  "disableClaudeAiConnectors": true,
+  "skillOverrides": {
+    "better-accessibility": "name-only",
+    "better-colors": "name-only",
+    "better-interface": "name-only",
+    "better-layout": "name-only",
+    "better-typography": "name-only",
+    "better-ui": "name-only",
+    "better-writing": "name-only"
+  },
   "hooks": {
     "PreToolUse": [
       {
@@ -58,16 +68,6 @@
     "clay@claude-plugins-official": false,
     "cc-plugin-telemetry@builtin": false
   },
-  "disableClaudeAiConnectors": true,
-  "skillOverrides": {
-    "better-accessibility": "name-only",
-    "better-colors": "name-only",
-    "better-interface": "name-only",
-    "better-layout": "name-only",
-    "better-typography": "name-only",
-    "better-ui": "name-only",
-    "better-writing": "name-only"
-  },
   "feedbackDrafts": "off",
   "effortLevel": "high",
   "modelSettings": {
@@ -85,6 +85,7 @@
     "mode": "hold"
   },
   "autoMemoryEnabled": false,
+  "skipWorkflowUsageWarning": true,
   "theme": "custom:kanso-ink",
   "editorMode": "normal",
   "verbose": false,
